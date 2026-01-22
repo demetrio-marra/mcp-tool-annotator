@@ -1,0 +1,15 @@
+{
+  "name": "mcp-tool-annotator",
+  "version": "1.0.0",
+  "description": "MCP Tool Annotator with Hardened JavaScript Sandbox",
+  "main": "mcp_tool_annotator.js",
+  "scripts": {
+    "sandbox": "node sandbox-runner.js \"agent-1c12d08c-ca82-4cd1-adbb-250c15d8e039\" \"const result = await MyPlatform_MyPermissions_Get({}); return result;\"",
+    "annotate": "node mcp_tool_annotator.js  \"http://localhost:3001\" \"./mcp-tools\"",
+    "filter": "node filter-tools.js \"MyPlatform_Chart_GenerateChart,MyPlatform_Statistics_Get,MyCompany_CompanyInfo_FindProductHierarchy\" ./mcp-tools-annotations.ts ./filtered-tools.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.0",
+    "ses": "^1.9.0"
+  }
+}
